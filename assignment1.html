@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <p id="input"></p>
+        <p id="output"></p>
+        <script>
+            const date = new Date(); //Here it takes the current date and time of NZ
+
+            const NYOffset = (5 * 60) * 60000;
+            const NYDate = new Date(date.getTime() - NYOffset)
+
+            function TimeZoneConvert(time) {
+                time = new Intl.DateTimeFormat("en-US", {
+                    timeZone: 'America/New_York',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false //Use the 24-hour clock and not the 12-hour clock
+                }).format(date)
+
+                return time; 
+            }
+
+            document.getElementById("input").textContent = "Input: " + '"' + `${date.getUTCHours().toString().padStart(2, "0")}:${date.getUTCMinutes().toString().padStart(2, "0")}` + '"';
+
+            if (date.getUTCDate() !== NYDate.getUTCDate()) {
+                document.getElementById("output").textContent = "Output: " + '"' + TimeZoneConvert() + " (previous day)" + '"';
+            } else {
+                document.getElementById("output").textContent = "Output: " + '"' + TimeZoneConvert() + '"';
+            }
+        </script>
+    </body>
+</html>
+
+
+
