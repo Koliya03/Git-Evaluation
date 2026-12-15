@@ -1,6 +1,0 @@
-{
-  "type": "module",
-  "dependencies": {
-    "to-words": "^7.7.0"
-  }
-}
