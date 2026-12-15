@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <form>
+            <label for="input">Input:</label>
+            <input type="text" id="input" placeholder="Please enter the time in 24-hour format (eg: 13:00) when entering the time after 12.00 pm to see the corresponding time in New York">
+            <input type="button" value="Enter" onclick="TimeZoneConvert()">
+        </form>
+
+        <p id="output"></p>
+
+        <script>
+            function TimeZoneConvert() {
+
+                const date = new Date(); //Here it takes the current date and time of NZ
+
+                const inputTime = document.getElementById("input").value;
+
+                const [hours, minutes] = inputTime.split(":");
+
+                const formattedTime = `${hours.padStart(2, "0")}:${minutes.padStart(2, "0")}`;
+                const [hour, minute] = formattedTime.split(":").map(Number);
+
+                const inputDate = new Date();
+                inputDate.setHours(hour, minute, 0, 0);
+
+                const NYOffset = (5 * 60) * 60000;
+                const NYDate = new Date(inputDate.getTime() - NYOffset)
+
+                const NYTime = `${NYDate.getUTCHours().toString().padStart(2, "0")}:${NYDate.getUTCMinutes().toString().padStart(2, "0")}`;
+
+                if (inputDate.getUTCDate() !== NYDate.getUTCDate()) {
+                    document.getElementById("output").textContent = "Output: " + '"' + NYTime + " (previous day)" + '"';
+                } else {
+                    document.getElementById("output").textContent = "Output: " + '"' + NYTime + '"';
+                }
+            }
+        </script>
+    </body>
+</html>
+
+
+
