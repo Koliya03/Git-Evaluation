@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <form>
+            <label for="input">Input: </label>
+            <textarea id="input" placeholder="Please enter the starting (x y) and destination (a b) intersection values in this format '(x y)(a b)' with values from 1 to 8"></textarea>
+            <input type="button" value="Enter" onclick="CityGridRoutes(document.getElementById('input').value)">
+        </form>
+
+        <p id="output"></p>
+
+        <script>
+            function CityGridRoutes(str) {
+
+                const values = str.match(/-?\d+/g);
+
+                const x = Number(values[0]);
+                const y = Number(values[1]);
+
+                const a = Number(values[2]);
+                const b = Number(values[3]);
+
+                if (values.some(value => Number(value) < 0 || Number(value) > 9)) {
+                    document.getElementById("output").textContent = "Please enter values between 0 and 9";
+                    return;
+                }
+                
+                const horizontalSteps = Math.abs(a - x);
+                const verticalSteps = Math.abs(b - y);
+
+                const totalSteps = horizontalSteps + verticalSteps;
+
+                const noOfDifferentShortestRoutes = Factorial(totalSteps) / (Factorial(horizontalSteps) * Factorial(verticalSteps));
+                
+                document.getElementById("output").textContent = "Output: " + noOfDifferentShortestRoutes;
+
+            }
+
+            function Factorial(n) {
+                let result = 1;
+
+                for (let i = 1; i <= n; i++) {
+                    result = result * i;
+                }
+
+                return result;
+            }
+
+        </script>
+    </body>
+</html>
+
+
+
+
+
+
+
