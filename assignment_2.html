@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <form>
+            <label for="input">Input:</label>
+            <input type="number" id="input">
+            <input type="button" value="Enter" onclick="CenteredHexagonalNumber(document.getElementById('input').value)">
+        </form>
+
+        <p id="output"></p>
+
+        <script>
+            function CenteredHexagonalNumber(num) {
+                if (Number(num) <= 0) {
+                    document.getElementById("output").textContent = "Please enter a positive integer";
+                    return;
+                }
+                
+                let number = 1;
+                const inputNum = num;
+
+                for (let i = 0; i < inputNum; i++) {
+                    number = number + (6 * i);
+                    document.getElementById("output").textContent = "Output: " + number;
+                }
+
+            }
+
+        </script>
+    </body>
+</html>
+
+
+
