@@ -4,25 +4,48 @@
         
         <form>
             <label for="input">Input: </label>
-            <textarea id="input" placeholder="Please enter the starting (x y) and destination (a b) intersection values in this format '(x y)(a b)' with values from 1 to 8"></textarea>
-            <input type="button" value="Enter" onclick="CityGridRoutes(document.getElementById('input').value)">
+            <textarea id="input" placeholder="Please enter values in this format '(x y)(a b)' with values from 1 to 8"></textarea>
+            <input type="button" value="Enter" onclick="cityGridRoutes(document.getElementById('input').value.trim())">
         </form>
 
         <p id="output"></p>
 
         <script>
-            function CityGridRoutes(str) {
+            function cityGridRoutes(str) {
 
-                const values = str.match(/-?\d+/g);
+                const intersections = str.split(")(");
 
-                const x = Number(values[0]);
-                const y = Number(values[1]);
+                if (intersections.length !==2 ||
+                    !intersections[0].startsWith("(") ||
+                    !intersections[1].endsWith(")")) {
+                    
+                    document.getElementById("output").textContent = "The format is invalid. Please use this format (x y)(a b)";
+                    return;
+                }
 
-                const a = Number(values[2]);
-                const b = Number(values[3]);
+                const firstIntersection = intersections[0].substring(1);
+                const secondIntersection = intersections[1].slice(0, -1);
 
-                if (values.some(value => Number(value) < 0 || Number(value) > 9)) {
-                    document.getElementById("output").textContent = "Please enter values between 0 and 9";
+                const firstValues = firstIntersection.trim().split(/\s+/);
+                const secondValues = secondIntersection.trim().split(/\s+/);
+
+                if (firstValues.length !==2 ||
+                    secondValues.length !==2) {
+                    
+                    document.getElementById("output").textContent = "Each pair of intersection should have exactly two values separated by a space";
+                    return;
+                }
+
+                const x = Number(firstValues[0]);
+                const y = Number(firstValues[1]);
+
+                const a = Number(secondValues[0]);
+                const b = Number(secondValues[1]);
+
+                const values = [x, y, a, b];
+
+                if (values.some(value => Number(value) < 1 || Number(value) > 8)) {
+                    document.getElementById("output").textContent = "Please enter values between 1 and 8";
                     return;
                 }
                 
@@ -31,13 +54,13 @@
 
                 const totalSteps = horizontalSteps + verticalSteps;
 
-                const noOfDifferentShortestRoutes = Factorial(totalSteps) / (Factorial(horizontalSteps) * Factorial(verticalSteps));
+                const noOfDifferentShortestRoutes = factorial(totalSteps) / (factorial(horizontalSteps) * factorial(verticalSteps));
                 
                 document.getElementById("output").textContent = "Output: " + noOfDifferentShortestRoutes;
 
             }
 
-            function Factorial(n) {
+            function factorial(n) {
                 let result = 1;
 
                 for (let i = 1; i <= n; i++) {
