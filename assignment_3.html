@@ -5,24 +5,29 @@
         <form>
             <label for="input">Enter the Sri Lankan Rupee Amount between 0 and 9,999: </label>
             <input type="text" id="input" placeholder="Enter the Sri Lankan rupee amount">
-            <input type="button" value="Enter" onclick="ConvertAmountToWords(document.getElementById('input').value)">
+            <input type="button" value="Enter" onclick="convertAmountToWords(document.getElementById('input').value.trim())">
         </form>
 
         <p id="output"></p>
 
         <script>
-            function ConvertAmountToWords(inputAmount) {
-                const singleDigit = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+            function convertAmountToWords(inputAmount) {
+                const singleDigit = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
                 const doubleDigit = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
                 const tens = ["Ten", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
                 const hundreds = "Hundred";
                 const thousands = "Thousand";
                 const millions = "Million";
 
-                if (Number(inputAmount) > 9999) {
-                    document.getElementById("output").innerHTML = "Please enter a rupee amount between 0 and 9,999";
+                if (Number(inputAmount) < 0 || Number(inputAmount) > 9999) {
+                    document.getElementById("output").textContent = "Please enter a rupee amount between 0 and 9,999";
                     return;
                 } 
+
+                if (Number(inputAmount) === 0) {
+                    document.getElementById("output").textContent = "Zero";
+                    return;
+                }
 
                 const rupeesNumber = Number(inputAmount);
                 const rupeesLength = inputAmount.length;
@@ -48,17 +53,7 @@
 
                     const hundredsWord = singleDigit[firstDigit] + " " + hundreds;
 
-                    let remainingWords = "";
-                    if (remainingDigits >= 10 && remainingDigits <= 19) {
-                        remainingWords = doubleDigit[remainingDigits - 10];
-                    } else if (remainingDigits >= 20) {
-                        const tensDigit = Math.floor(remainingDigits / 10);
-                        const secondDigit = remainingDigits % 10;
-
-                        remainingWords = tens[tensDigit - 1] + " " + singleDigit[secondDigit];
-                    } else if (remainingDigits > 0) {
-                        remainingWords = singleDigit[remainingDigits];
-                    }
+                    const remainingWords = convertTwoDigitsToWords(remainingDigits);
 
                     result = hundredsWord + " " + remainingWords;
 
@@ -91,24 +86,29 @@
                         }
     
                     } else {
-                        if (remainingDigits >= 10 && remainingDigits <= 19) {
-                            remainingWords = doubleDigit[remainingDigits - 10];
-                        } else if (remainingDigits >= 20) {
-                            const tensDigit = Math.floor(remainingDigits / 10);
-                            const secondDigit = remainingDigits % 10;
-
-                            remainingWords = tens[tensDigit - 1];
-
-                            if (secondDigit > 0) {
-                                remainingWords = remainingWords + " " + singleDigit[secondDigit];
-                            }
-                        } else if (remainingDigits > 0) {
-                            remainingWords = remainingWords + " " + singleDigit[remainingDigits];
-                        }
+                        remainingWords = convertTwoDigitsToWords(remainingDigits);
+                        
                     }
 
                     result = thousandsWord + " " + remainingWords;
                     
+                }
+
+                function convertTwoDigitsToWords(remainingDigits) {
+                    let remainingWords = "";
+
+                    if (remainingDigits >= 10 && remainingDigits <= 19) {
+                        remainingWords = doubleDigit[remainingDigits - 10];
+                    } else if (remainingDigits >= 20) {
+                        const tensDigit = Math.floor(remainingDigits / 10);
+                        const secondDigit = remainingDigits % 10;
+
+                        remainingWords = tens[tensDigit - 1] + " " + singleDigit[secondDigit];
+                    } else if (remainingDigits > 0) {
+                        remainingWords = singleDigit[remainingDigits];
+                    }
+
+                    return remainingWords;
                 }
 
                 document.getElementById("output").innerHTML = result + " Rupees";
