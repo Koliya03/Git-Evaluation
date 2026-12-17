@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <form>
+            <label for="input">Input:</label>
+            <textarea id="input" placeholder="Please enter strings in this format '101', '110', '000' "></textarea>
+            <input type="button" value="Enter" onclick="countIslands(document.getElementById('input').value.trim())">
+        </form>
+
+        <p id="output"></p>
+
+        <script>
+            function countIslands(strArr) {
+
+                const inputStrings = strArr.split(",");
+
+                for (let i = 0; i < inputStrings.length; i++) {
+                    
+                    let inputString = inputStrings[i].trim();
+
+                    //Check if the format is correct
+                    if (!inputString.startsWith('"') || !inputString.endsWith('"')) {
+                        document.getElementById("output").textContent = 'The input format is invalid. Please enter strings in this format: "101", "000", "101"';
+                        return;
+                    }
+
+                    //This will remove double quotation marks
+                    inputString = inputString.replaceAll('"', "");
+
+                    //Check whether each string has only 0's and 1's
+                    for (let j = 0; j < inputString.length; j++) {
+                        if (inputString[j] !== "0" && inputString[j] !== "1") {
+                            document.getElementById("output").textContent = "Each string should have only 0's and 1's";
+                            return;
+                        }   
+                    }
+                    
+                }
+
+                const map = inputStrings.map(inputString => inputString.trim().replaceAll('"', "").split(""));
+
+                let islands = 0;
+
+                for (let i = 0; i < map.length; i++) {
+                    for (let j = 0; j < map[0].length; j++) {
+                        
+                        if (map[i][j] === "1") {
+                            dfs(map, i, j); //This will call the dfs function to search for all the 1's connected
+                            islands++;
+                        }    
+                    }    
+                }
+
+                document.getElementById("output").textContent =  "Output: " + islands;
+            }
+
+            function dfs(map, row, col) {
+
+                //Check if the cell is outside the map and whether the cell is sea
+                if (row < 0 || row >= map.length || col < 0 || col >= map[0].length || map[row][col] === "0") {
+                    return;
+                }
+
+                //The visited cell is marked as sea so that it won't be counted again
+                map[row][col] = "0";
+
+                //Call the dfs function to check for up, down, left and right positions
+                dfs(map, row + 1, col);
+                dfs(map, row - 1, col);
+                dfs(map, row, col + 1);
+                dfs(map, row, col - 1);
+            }
+
+        </script>
+    </body>
+</html>
