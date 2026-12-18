@@ -44,6 +44,11 @@
 
                 const values = [x, y, a, b];
 
+                if (values.some(value => !Number.isInteger(value))) {
+                    document.getElementById("output").textContent = "Please enter numbers only";
+                    return;
+                }
+
                 if (values.some(value => Number(value) < 1 || Number(value) > 8)) {
                     document.getElementById("output").textContent = "Please enter values between 1 and 8";
                     return;
