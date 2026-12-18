@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <form>
+            <label for="input">Input:</label>
+            <textarea id="input" placeholder='Please enter deliveries bowled in this format: "1", "W", "Wd", "Nb", ".", "4" '></textarea>
+            <input type="button" value="Enter" onclick="cricketOver(document.getElementById('input').value.trim())">
+        </form>
+
+        <p id="output"></p>
+
+        <script>
+            function cricketOver(strArr) {
+
+                const inputElements = strArr.split(",");
+
+                let runs = 0;
+                let wickets = 0;
+                let legalDeliveries = 0;
+
+                for (let i = 0; i < inputElements.length; i++) {
+
+                    let inputElement = inputElements[i].trim();
+
+                    if (!inputElement.startsWith('"') || !inputElement.endsWith('"')) {
+                        document.getElementById("output").textContent = 'The input format is invalid. Please enter elements in this format: "1", "W", "Wd", "Nb", "."';
+                        return;
+                    }
+
+                    inputElement = inputElement.replaceAll('"', "");
+
+                    if (inputElement === "0" || inputElement === ".") {
+                        runs += 0;
+                        legalDeliveries++;
+
+                    } else if (inputElement === "1") {
+                        runs += 1;
+                        legalDeliveries++;
+
+                    } else if (inputElement === "2") {
+                        runs += 2;
+                        legalDeliveries++;
+
+                    } else if (inputElement === "3") {
+                        runs += 3;
+                        legalDeliveries++;
+
+                    } else if (inputElement === "4") {
+                        runs += 4;
+                        legalDeliveries++;
+
+                    } else if (inputElement === "5") {
+                        runs += 5;
+                        legalDeliveries++;
+
+                    } else if (inputElement === "6") {
+                        runs += 6;
+                        legalDeliveries++
+
+                    } else if (inputElement === "W") {
+                        wickets++;
+                        legalDeliveries++;
+
+                    } else if (inputElement === "Wd" || inputElement === "Nb") {
+                        runs += 1;
+
+                    } else {
+                        document.getElementById("output").textContent = "Please enter a valid element";
+                        return;
+                    }
+
+                }
+
+                let completedOvers = Math.floor(legalDeliveries / 6);
+                let ballsInCurrentOver = legalDeliveries % 6;
+
+                let overs = completedOvers + "." + ballsInCurrentOver;
+                let score = `${runs}/${wickets} (${overs})`;
+
+                if (wickets >= 10) {
+                    document.getElementById("output").textContent = "Output: " + `"All out ${score}"`;
+                } else {
+                    document.getElementById("output").textContent = "Output: " + `"${score}"`; 
+                }   
+
+            }
+
+        </script>
+    </body>
+</html>
