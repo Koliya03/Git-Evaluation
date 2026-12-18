@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <form>
+            <label for="input">Input:</label>
+            <input type="text" id="input" placeholder="Please enter the SL NIC number">
+            <input type="button" value="Enter" onclick="nicDecoder(document.getElementById('input').value)">
+        </form>
+
+        <p id="output"></p>
+
+        <script>
+            function nicDecoder(str) {
+                
+                const inputNICNum = str;
+
+                const oldNIC = "";
+                const newNIC = "";
+
+                if (inputNICNum.length === 10) {
+                    oldNIC;
+                } else if (inputNICNum.length === 12) {
+                    newNIC;
+                }
+
+                let oldBirthYear = oldNIC.slice(0, 1);
+                oldBirthYear = 19 + oldBirthYear;
+
+                let oldDay = oldNIC.slice(2, 4);
+
+                let newBirthYear = newNIC.slice(0, 3);
+                let newDay = newNIC.slice(4, 6);
+
+                let gender = "";
+                let realOldDay = "";
+                let realNewDay = "";
+
+                const leapYear = 366;
+                const notLeapYear = 365;
+
+                if (oldDay > 500 || newDay > 500) {
+                    gender = "Female";
+                    realOldDay = oldDay - 500;
+                    realNewDay = newDay - 500;
+                } else {
+                    gender = "Male";
+                    //realOldDay = need to check how to find whether the birth year is leap year or not
+                }
+
+                if (inputNICNum === 10) {
+                    document.getElementById("output").textContent = "Output: " + "Birth year: " + oldBirthYear + "| Birthday: " + "need to add calculated" + "| Gender: " + gender;
+
+                } else if (inputNICNum === 12) {
+                    document.getElementById("output").textContent = "Output: " + "Birth year: " + newBirthYear + "| Birthday: " + "need to add calculated" + "| Gender: " + gender;
+
+                } else {
+                    document.getElementById("output").textContent = "Output: " + `"Invalid NIC"`;
+                }
+
+
+
+            }
+
+        </script>
+    </body>
+</html>
+
+
+
