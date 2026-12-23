@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <form>
+            <label for="input">Input:</label>
+            <input type="text" id="input" placeholder="Please enter the SL NIC number">
+            <input type="button" value="Enter" onclick="nicDecoder(document.getElementById('input').value.trim())">
+        </form>
+
+        <p id="output"></p>
+
+        <script>
+            function nicDecoder(str) {
+                
+                const inputNICNum = str.replaceAll('"', "");
+
+                let oldNIC = "";
+                let newNIC = "";
+
+                if (inputNICNum.length === 10) {
+                    oldNIC = inputNICNum;
+                } else if (inputNICNum.length === 12) {
+                    newNIC = inputNICNum;
+                }
+
+                let oldBirthYear = oldNIC.slice(0, 2);
+                oldBirthYear = 1900 + Number(oldBirthYear);
+
+                let oldDay = Number(oldNIC.slice(2, 5));
+
+                let newBirthYear = newNIC.slice(0, 4);
+                let newDay = Number(newNIC.slice(4, 7));
+
+                let gender = "";
+                let realOldDay = "";
+                let realNewDay = "";
+
+                if (oldDay > 500) {
+                    gender = "Female";
+                    realOldDay = oldDay - 500;
+                } else {
+                    gender = "Male";
+                    realOldDay = oldDay;
+                }
+
+                if (newDay > 500) {
+                    gender = "Female";
+                    realNewDay = newDay - 500;
+                } else {
+                    gender = "Male";
+                    realNewDay = newDay;
+                }
+
+                const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+                const monthDays = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+                let oldMonthIndex = 0;
+
+                while (realOldDay > monthDays[oldMonthIndex]) {
+                    realOldDay -= monthDays[oldMonthIndex];
+                    oldMonthIndex++;
+                }
+
+                let oldMonth = months[oldMonthIndex];
+                let realOldBirthday = `${oldMonth} ${realOldDay}`;
+
+                let newMonthIndex = 0;
+
+                while (realNewDay > monthDays[newMonthIndex]) {
+                    realNewDay -= monthDays[newMonthIndex];
+                    newMonthIndex++;
+                }
+
+                let newMonth = months[newMonthIndex];
+                let realNewBirthday = `${newMonth} ${realNewDay}`;
+
+                if (oldNIC !== "") {
+                    document.getElementById("output").textContent = "Output: " + `"Birth year: ${oldBirthYear} | Birthday: ${realOldBirthday} | Gender: ${gender}"`;
+
+                } else if (newNIC !== "") {
+                    document.getElementById("output").textContent = "Output: " + `"Birth year: ${newBirthYear} | Birthday: ${realNewBirthday} | Gender: ${gender}"`;
+
+                } else {
+                    document.getElementById("output").textContent = "Output: " + `"Invalid NIC"`;
+                }
+
+            }
+
+        </script>
+    </body>
+</html>
+
+
+
