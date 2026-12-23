@@ -5,7 +5,7 @@
         <form>
             <label for="input">Input:</label>
             <input type="text" id="input" placeholder="Please enter the SL NIC number">
-            <input type="button" value="Enter" onclick="nicDecoder(document.getElementById('input').value)">
+            <input type="button" value="Enter" onclick="nicDecoder(document.getElementById('input').value.trim())">
         </form>
 
         <p id="output"></p>
@@ -13,52 +13,78 @@
         <script>
             function nicDecoder(str) {
                 
-                const inputNICNum = str;
+                const inputNICNum = str.replaceAll('"', "");
 
-                const oldNIC = "";
-                const newNIC = "";
+                let oldNIC = "";
+                let newNIC = "";
 
                 if (inputNICNum.length === 10) {
-                    oldNIC;
+                    oldNIC = inputNICNum;
                 } else if (inputNICNum.length === 12) {
-                    newNIC;
+                    newNIC = inputNICNum;
                 }
 
-                let oldBirthYear = oldNIC.slice(0, 1);
-                oldBirthYear = 19 + oldBirthYear;
+                let oldBirthYear = oldNIC.slice(0, 2);
+                oldBirthYear = 1900 + Number(oldBirthYear);
 
-                let oldDay = oldNIC.slice(2, 4);
+                let oldDay = Number(oldNIC.slice(2, 5));
 
-                let newBirthYear = newNIC.slice(0, 3);
-                let newDay = newNIC.slice(4, 6);
+                let newBirthYear = newNIC.slice(0, 4);
+                let newDay = Number(newNIC.slice(4, 7));
 
                 let gender = "";
                 let realOldDay = "";
                 let realNewDay = "";
 
-                const leapYear = 366;
-                const notLeapYear = 365;
-
-                if (oldDay > 500 || newDay > 500) {
+                if (oldDay > 500) {
                     gender = "Female";
                     realOldDay = oldDay - 500;
+                } else {
+                    gender = "Male";
+                    realOldDay = oldDay;
+                }
+
+                if (newDay > 500) {
+                    gender = "Female";
                     realNewDay = newDay - 500;
                 } else {
                     gender = "Male";
-                    //realOldDay = need to check how to find whether the birth year is leap year or not
+                    realNewDay = newDay;
                 }
 
-                if (inputNICNum === 10) {
-                    document.getElementById("output").textContent = "Output: " + "Birth year: " + oldBirthYear + "| Birthday: " + "need to add calculated" + "| Gender: " + gender;
+                const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-                } else if (inputNICNum === 12) {
-                    document.getElementById("output").textContent = "Output: " + "Birth year: " + newBirthYear + "| Birthday: " + "need to add calculated" + "| Gender: " + gender;
+                const monthDays = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+                let oldMonthIndex = 0;
+
+                while (realOldDay > monthDays[oldMonthIndex]) {
+                    realOldDay -= monthDays[oldMonthIndex];
+                    oldMonthIndex++;
+                }
+
+                let oldMonth = months[oldMonthIndex];
+                let realOldBirthday = `${oldMonth} ${realOldDay}`;
+
+                let newMonthIndex = 0;
+
+                while (realNewDay > monthDays[newMonthIndex]) {
+                    realNewDay -= monthDays[newMonthIndex];
+                    newMonthIndex++;
+                }
+
+                let newMonth = months[newMonthIndex];
+                let realNewBirthday = `${newMonth} ${realNewDay}`;
+
+                if (oldNIC !== "") {
+                    document.getElementById("output").textContent = "Output: " + `"Birth year: ${oldBirthYear} | Birthday: ${realOldBirthday} | Gender: ${gender}"`;
+
+                } else if (newNIC !== "") {
+                    document.getElementById("output").textContent = "Output: " + `"Birth year: ${newBirthYear} | Birthday: ${realNewBirthday} | Gender: ${gender}"`;
 
                 } else {
                     document.getElementById("output").textContent = "Output: " + `"Invalid NIC"`;
                 }
-
-
 
             }
 
