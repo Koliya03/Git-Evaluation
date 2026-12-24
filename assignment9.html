@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <form>
+            <label for="input">Input:</label>
+            <input type="text" id="input" placeholder="Please enter a list of integers to represent height of the hills">
+            <input type="button" value="Enter" onclick="monsoonRainWater(document.getElementById('input').value.trim())">
+        </form>
+
+        <p id="output"></p>
+
+        <script>
+            function monsoonRainWater(arr) {
+
+                if (!arr.startsWith("[") || !arr.endsWith("]")) {
+                    document.getElementById("output").textContent = "Please enter the list of integers to represent height of hills in this format: [1, 0]";
+                    return;
+                }
+
+                const inputHillsHeight = JSON.parse(arr);
+                const n = inputHillsHeight.length;
+
+                let leftHeight = Array(n);
+                let rightHeight = Array(n);
+                let trappedWater = 0;
+
+                leftHeight[0] = inputHillsHeight[0];
+
+                for (let i = 1; i < n; i++) {
+                    leftHeight[i] = Math.max(leftHeight[i - 1], inputHillsHeight[i]);
+                }
+
+                rightHeight[n - 1] = inputHillsHeight[n - 1];
+
+                for (let i = n - 2; i >= 0; i--) {
+                    rightHeight[i] = Math.max(rightHeight[i + 1], inputHillsHeight[i]);
+                }
+
+                for (let i = 0; i < n; i++) {
+                    let waterLevel = Math.min(leftHeight[i], rightHeight[i]);
+                    trappedWater = trappedWater + waterLevel - inputHillsHeight[i];
+                    
+                }
+
+                document.getElementById("output").textContent = "Output: " + trappedWater;
+                
+            }
+
+        </script>
+    </body>
+</html>
