@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <form>
+            <label for="input">Input:</label>
+            <input type="text" id="input" placeholder="Please enter a list of daily tea prices">
+            <input type="button" value="Enter" onclick="teaProfit(document.getElementById('input').value.trim())">
+        </form>
+
+        <p id="output"></p>
+
+        <script>
+            function teaProfit(arr) {
+
+                if (!arr.startsWith("[") || !arr.endsWith("]")) {
+                    document.getElementById("output").textContent = "Please enter prices in this format: [1200, 1023]";
+                    return;
+                }
+
+                const inputTeaPrices = JSON.parse(arr);
+
+                let buyingPrice = inputTeaPrices[0];
+                let sellingPrice = 0;
+                let maximumProfit = -1;
+
+                for (let i = 0; i < inputTeaPrices.length; i++) {
+                    const teaPrice = inputTeaPrices[i];
+
+                    let profit = teaPrice - buyingPrice;
+
+                    if (profit > maximumProfit) {
+                        maximumProfit = profit;
+                        sellingPrice = teaPrice;
+                    }
+
+                    if (teaPrice < buyingPrice) {
+                        buyingPrice = teaPrice;
+                    }
+                    
+                }
+
+                if (maximumProfit <= 0) {
+                    document.getElementById("output").textContent = "Output: " + -1;
+                } else {
+                    document.getElementById("output").textContent = "Output: " + maximumProfit;
+                }  
+
+            }
+
+        </script>
+    </body>
+</html>
