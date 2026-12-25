@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <form>
+            <label for="input">Input:</label>
+            <input type="text" id="input" placeholder="Please enter two words spelt differently">
+            <input type="button" value="Enter" onclick="spellingDistance(document.getElementById('input').value.trim())">
+        </form>
+
+        <p id="output"></p>
+
+        <script>
+            function spellingDistance(strArr) {
+
+                if (!strArr.startsWith('"') || !strArr.endsWith('"')) {
+                    document.getElementById("output").textContent = 'Please enter the two words in this format: "color", "colour"';
+                    return;
+                }
+
+                const inputTwoWords = strArr.split(",");
+                
+                let wordOne = inputTwoWords[0].trim().replaceAll('"', "");
+                let wordTwo = inputTwoWords[1].trim().replaceAll('"', "");
+
+                let previousValue = 0;
+                let currentArr = new Array(wordTwo.length + 1).fill(0);
+
+                for (let i = 0; i <= wordTwo.length; i++) {
+                    currentArr[i] = i;
+                    
+                }
+
+                for (let j = 1; j <= wordOne.length; j++) {
+                    previousValue = currentArr[0];
+                    currentArr[0] = j;
+
+                    for (let i = 1; i <= wordTwo.length; i++) {
+                        let tempValue = currentArr[i];
+
+                        if (wordOne[j - 1] === wordTwo[i - 1]) {
+                            currentArr[i] = previousValue;
+
+                        } else {
+                            currentArr[i] = 1 + Math.min(currentArr[i - 1], previousValue, currentArr[i]);
+
+                        }
+                        
+                        previousValue = tempValue;
+                    } 
+                }
+                
+                document.getElementById("output").textContent = "Output: " + currentArr[wordTwo.length];
+                
+            }
+
+        </script>
+    </body>
+</html>
